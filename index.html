@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Claude Code & Cowork できること大全 — 業界別プロンプト集</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #FAF7F2;
+  --card: #FFFFFF;
+  --ink: #2B2723;
+  --muted: #8A8178;
+  --accent: #D97757;
+  --accent-deep: #C05F3E;
+  --accent-soft: #FBEDE6;
+  --green: #3E7C59;
+  --green-soft: #E8F3EC;
+  --amber: #A8762A;
+  --amber-soft: #FBF3DE;
+  --blue: #4A6FA5;
+  --blue-soft: #EAF0F8;
+  --line: #EDE6DC;
+  --maxw: 1120px;
+  --radius: 16px;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+/* ===== ヒーロー ===== */
+.hero {
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(217,119,87,.16), transparent 60%),
+    radial-gradient(700px 380px at 5% 0%, rgba(74,111,165,.10), transparent 55%),
+    linear-gradient(180deg, #FFF9F1 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 56px 0 40px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-soft); color: var(--accent-deep);
+  border: 1px solid rgba(217,119,87,.35);
+  border-radius: 999px; padding: 6px 16px;
+  font-weight: 700; font-size: 13px; letter-spacing: .04em;
+}
+.hero h1 {
+  font-size: clamp(28px, 4.6vw, 46px);
+  line-height: 1.3;
+  margin: 18px 0 10px;
+  letter-spacing: .01em;
+}
+.hero h1 .grad {
+  background: linear-gradient(92deg, var(--accent) 10%, #B5552F 55%, #8C5E3C 95%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.hero p.lead { font-size: 17px; color: #5A534B; max-width: 720px; margin: 0 0 26px; }
+.hero-stats { display: flex; gap: 14px; flex-wrap: wrap; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 22px; box-shadow: 0 6px 24px rgba(43,39,35,.05);
+}
+.stat b { font-size: 26px; color: var(--accent-deep); display: block; line-height: 1.2; }
+.stat span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+/* ===== セクション共通 ===== */
+section { padding: 44px 0 8px; }
+.eyebrow {
+  display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .14em;
+  color: var(--accent-deep); text-transform: uppercase; margin-bottom: 6px;
+}
+h2 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; line-height: 1.4; }
+.sec-lead { color: #5A534B; margin: 0 0 24px; max-width: 760px; }
+
+/* ===== 使い方3ステップ ===== */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.step {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; position: relative; box-shadow: 0 8px 30px rgba(43,39,35,.05);
+}
+.step .num {
+  width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+  background: var(--accent); color: #fff; font-weight: 800; font-size: 16px; margin-bottom: 12px;
+}
+.step h3 { margin: 0 0 6px; font-size: 17px; }
+.step p { margin: 0; font-size: 14.5px; color: #5A534B; }
+
+/* ===== Code / Cowork 説明 ===== */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.tool-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px; box-shadow: 0 8px 30px rgba(43,39,35,.05);
+}
+.tool-card .tool-icon { font-size: 30px; }
+.tool-card h3 { margin: 8px 0 4px; font-size: 19px; }
+.tool-card .tool-tag { font-size: 12.5px; font-weight: 700; color: var(--accent-deep); }
+.tool-card p { font-size: 14.5px; color: #5A534B; margin: 10px 0 0; }
+.tool-card ul { margin: 10px 0 0; padding-left: 20px; font-size: 14.5px; color: #5A534B; }
+.tool-card li { margin: 4px 0; }
+.note {
+  margin-top: 16px; background: var(--amber-soft); border: 1px solid rgba(168,118,42,.25);
+  border-radius: 12px; padding: 14px 18px; font-size: 14.5px; color: #6B5320;
+}
+.note b { color: #54400F; }
+
+/* ===== sticky フィルタバー ===== */
+.bar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(250,247,242,.92);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.bar-inner { display: flex; flex-direction: column; gap: 10px; }
+.search-row { display: flex; gap: 10px; align-items: center; }
+.search {
+  flex: 1; max-width: 460px;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
+  padding: 8px 18px;
+}
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(217,119,87,.15); }
+.search input {
+  border: none; outline: none; background: transparent; width: 100%;
+  font-size: 15px; font-family: inherit; color: var(--ink);
+}
+.count-chip { font-size: 13px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.chip {
+  flex: 0 0 auto; cursor: pointer; user-select: none;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
+  padding: 7px 16px; font-size: 13.5px; font-weight: 700; color: #5A534B;
+  transition: all .15s ease; font-family: inherit;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent-deep); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(217,119,87,.35); }
+
+/* ===== カード一覧 ===== */
+#list { padding: 28px 0 20px; min-height: 60vh; }
+.ind-head { margin: 8px 0 18px; }
+.ind-head h2 { display: flex; align-items: center; gap: 10px; }
+.ind-head .ind-emoji { font-size: 28px; }
+.ind-head p { color: #5A534B; margin: 4px 0 0; font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; margin-bottom: 36px; }
+.item {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 8px 30px rgba(43,39,35,.05);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.item:hover { transform: translateY(-3px); box-shadow: 0 14px 38px rgba(43,39,35,.09); }
+.item-head { display: flex; align-items: flex-start; gap: 10px; }
+.item-emoji { font-size: 24px; line-height: 1.3; }
+.item h3 { margin: 0; font-size: 16.5px; line-height: 1.45; }
+.item-desc { margin: 0; font-size: 14px; color: #5A534B; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  border-radius: 999px; padding: 3px 11px; font-size: 11.5px; font-weight: 700;
+}
+.b-easy { background: var(--green-soft); color: var(--green); }
+.b-prep { background: var(--amber-soft); color: var(--amber); }
+.b-tool { background: var(--blue-soft); color: var(--blue); }
+.prompt { margin-top: auto; background: #F7F3EC; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.prompt-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 12px 7px 14px; border-bottom: 1px dashed var(--line);
+}
+.prompt-top span { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .06em; }
+.copy-btn {
+  cursor: pointer; border: 1px solid var(--line); background: var(--card);
+  border-radius: 999px; padding: 4px 13px; font-size: 12px; font-weight: 700; color: var(--accent-deep);
+  font-family: inherit; transition: all .15s ease;
+}
+.copy-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+.copy-btn.done { background: var(--green-soft); color: var(--green); border-color: rgba(62,124,89,.4); }
+.prompt pre {
+  margin: 0; padding: 12px 14px; font-size: 13px; line-height: 1.7;
+  white-space: pre-wrap; word-break: break-word; color: #433D36;
+  font-family: inherit; max-height: 190px; overflow-y: auto;
+}
+.empty { text-align: center; color: var(--muted); padding: 60px 0; font-size: 15px; }
+
+/* ===== コツ ===== */
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.tip {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px 18px; font-size: 14.5px;
+}
+.tip b { display: block; margin-bottom: 4px; font-size: 15px; }
+.tip span { color: #5A534B; }
+
+/* ===== 次の一歩 ===== */
+.next-box {
+  background: linear-gradient(135deg, #2E2A26 0%, #423A33 100%);
+  color: #F5EFE7; border-radius: 20px; padding: 34px 32px; margin-top: 8px;
+}
+.next-box h2 { color: #fff; }
+.next-box p { color: #D9CFC2; max-width: 720px; }
+.next-box code {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 8px; padding: 2px 10px; font-size: 15px; color: #FFD9C7;
+}
+footer { padding: 36px 0 48px; color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 640px) {
+  .hero { padding: 40px 0 30px; }
+  .grid { grid-template-columns: 1fr; }
+  .search-row { flex-direction: column; align-items: stretch; }
+  .search { max-width: none; }
+  .count-chip { text-align: right; }
+}
+@media print {
+  .bar, .copy-btn { display: none; }
+  .item { box-shadow: none; break-inside: avoid; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="hero-badge">🚀 見ながら手を動かせる、業界別プロンプト集</span>
+    <h1>Claude Code & Cowork<br><span class="grad">できること大全</span></h1>
+    <p class="lead">あなたの仕事の「めんどくさい」は、もうClaudeに任せられます。自分の業界を選んで、気になるカードのプロンプトをコピーして、貼るだけ。今日はここから始めましょう。</p>
+    <div class="hero-stats">
+      <div class="stat"><b id="stat-ind">—</b><span>業界カテゴリ</span></div>
+      <div class="stat"><b id="stat-items">—</b><span>できること</span></div>
+      <div class="stat"><b id="stat-prompts">—</b><span>コピペできるプロンプト</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">How to use</span>
+    <h2>使い方は3ステップ</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>自分の業界を選ぶ</h3><p>下のボタンから自分の業界（近いものでOK）を選びます。まずは「⭐ どの仕事でも」から見るのもおすすめ。</p></div>
+      <div class="step"><div class="num">2</div><h3>プロンプトをコピー</h3><p>「これやってみたい」と思ったカードの<b>📋 コピー</b>ボタンを押します。【 】の中は自分の言葉に差し替えます。</p></div>
+      <div class="step"><div class="num">3</div><h3>Claudeに貼って送信</h3><p>Claude Code でも Cowork でも、貼り方は同じ。あとはClaudeが聞き返してくれるので、会話しながら進めればOK。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Tools</span>
+    <h2>Claude Code と Claude Cowork、なにが違う?</h2>
+    <p class="sec-lead">どちらも「あなたのパソコンの中で、実際に手を動かしてくれるClaude」です。できることはほとんど同じなので、このサイトのプロンプトは<b>どちらに貼っても使えます</b>。</p>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-icon">⌨️</div>
+        <h3>Claude Code</h3>
+        <div class="tool-tag">ターミナル（黒い画面）で動くClaude</div>
+        <p>文字だけの画面で動きますが、怖がらなくて大丈夫。日本語で話しかけるだけです。</p>
+        <ul>
+          <li>パソコンの中のファイルを直接さわれる</li>
+          <li>繰り返しの仕事・自動化（毎週これやって等）が得意</li>
+          <li>サイトやツールを「作る」仕事に強い</li>
+        </ul>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🖥</div>
+        <h3>Claude Cowork</h3>
+        <div class="tool-tag">Claudeデスクトップアプリの新機能</div>
+        <p>ふだんのChat画面の延長で使えます。はじめての人はこちらからが安心。</p>
+        <ul>
+          <li>フォルダを渡して「やっといて」ができる</li>
+          <li>進み具合が画面で見えるので安心</li>
+          <li>資料づくり・ファイル整理・調べ物が得意</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><b>迷ったら:</b> はじめては Cowork、慣れてきたら・自動化したくなったら Claude Code。プロンプトは同じものが使えるので、乗り換えも簡単です。</div>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="wrap bar-inner">
+    <div class="search-row">
+      <label class="search">🔍 <input id="q" type="search" placeholder="業務名で検索（例: 請求書 / 口コミ / シフト）" aria-label="できることを検索"></label>
+      <span class="count-chip" id="count"></span>
+    </div>
+    <div class="chips" id="chips" role="tablist"></div>
+  </div>
+</div>
+
+<main id="list" class="wrap"></main>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Tips</span>
+    <h2>うまくいくコツ 6つ</h2>
+    <div class="tips-grid">
+      <div class="tip"><b>✏️ 【 】は自分の言葉に</b><span>プロンプトの【 】部分は、自分のファイル名・会社名・状況に差し替えてから送ります。</span></div>
+      <div class="tip"><b>🐣 まず1個、小さく試す</b><span>いきなり全部任せず、1ファイル・1件で試して、良ければ「残りも全部やって」と頼むのが安全で速い。</span></div>
+      <div class="tip"><b>💬 結果には返事で直す</b><span>1回で完璧を求めなくてOK。「ここをもっと短く」「表にして」と返事すれば、何度でも直してくれます。</span></div>
+      <div class="tip"><b>🔒 個人情報はダミーに</b><span>お客様の本名・連絡先などは「Aさん」「090-xxxx」に置き換えてから渡すと安心です。</span></div>
+      <div class="tip"><b>📮 送信系は「下書きまで」</b><span>メール・SNS投稿・支払いは、必ず「下書きまで作って。送信はしない」と頼む。最後の送信ボタンは人間が押します。</span></div>
+      <div class="tip"><b>🙋 英語で聞かれたら</b><span>作業中に英語の確認（Yes/No）が出ることがあります。内容がよければ Yes でOK。不安なら「日本語で説明して」と返せば大丈夫。</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="next-box">
+      <span class="eyebrow" style="color:#FFB694;">Next Step</span>
+      <h2>「自分の仕事はどこまで任せられる?」を知りたくなったら</h2>
+      <p>このサイトは「ネタ帳」。次のステップは、あなたの業務をまるごとClaudeに分解してもらうことです。配布した自動化マップスキルを入れて、Claude Code に <code>/jidoka 業務名</code> と打つと、あなたの業務をステップに分解して「どこがAIに任せられるか」の診断マップを作り、最初の1個の自動化まで伴走してくれます。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Claude Code & Cowork できること大全 — プロンプトはすべてコピーして自由に使ってください</div>
+</footer>
+
+<script>
+const DATA = [
+{
+  id: 'common', name: '⭐ どの仕事でも', emoji: '⭐',
+  catch: 'まずはここから。業界を問わず、今日から使える定番の仕事術です。',
+  items: [
+    { emoji: '🗂', title: '散らかったデスクトップを整理', desc: 'ファイルを内容ごとに分けて、見つかるパソコンに', tool: 'both', level: 1,
+      prompt: 'デスクトップにあるファイルを内容ごとにフォルダ分けして整理してください。実行する前に「どう分けるか」の案を見せてください。私がOKと言ってから実行してください。あとで元に戻せるように、何をどこへ動かしたかの記録も残してください。' },
+    { emoji: '🎙', title: '会議の録音から議事録づくり', desc: '録音ファイルを渡すと、決定事項と宿題まで整理', tool: 'both', level: 2,
+      prompt: 'この録音ファイル【会議.m4a】を文字起こしして、議事録にまとめてください。「決まったこと」「宿題（誰が・いつまでに）」「次回への持ち越し」の3つに分けて整理してください。文字起こしに必要な準備があれば、先にやり方を教えてください。' },
+    { emoji: '📄', title: 'PDFの束から情報を抜き出して一覧化', desc: '何十枚のPDFも、読むのはClaudeの仕事', tool: 'both', level: 1,
+      prompt: 'この【書類】フォルダにあるPDFを全部読んで、【会社名・金額・日付】を表に抜き出してください。最後にExcel（またはCSV）で保存してください。読み取りに自信がないところは「要確認」と印を付けてください。' },
+    { emoji: '📊', title: 'Excelの集計とグラフ化', desc: '数字を渡せば、集計・グラフ・気づきまで', tool: 'both', level: 1,
+      prompt: 'この【売上.xlsx】を読んで、月別・担当者別に集計してください。グラフ付きの見やすいレポート（HTML1枚）にして、データから気づいたこと3つと、改善の提案を1つ教えてください。' },
+    { emoji: '✉️', title: '言いにくいメールの下書き', desc: 'お詫び・お願い・お断り。角が立たない文面を3案', tool: 'both', level: 1,
+      prompt: '次の内容で、失礼のないメールの下書きを作ってください（送信はしません）。相手:【取引先の部長】、用件:【納期を1週間延ばしてほしい】。丁寧だけど重くなりすぎないトーンで、3パターン作ってください。' },
+    { emoji: '🔎', title: '調べ物をレポートにまとめる', desc: 'ネット調査→出典付きのA4レポートまで一気に', tool: 'both', level: 1,
+      prompt: '【◯◯業界の最新動向】について調べて、A4一枚ぶんのレポートにまとめてください。必ず出典のリンクを付けて、推測と事実を分けて書いてください。わからないことは正直に「わからない」と書いてください。' },
+    { emoji: '🖼', title: '写真・画像の一括リネームと縮小', desc: '「日付_内容」に改名、サイズもまとめて変更', tool: 'both', level: 1,
+      prompt: 'この【写真】フォルダの画像を全部、「日付_内容.jpg」の形に名前を変えて、横幅1200pxに縮小してください。元の写真は「元データ」フォルダを作ってそのまま残してください。' },
+    { emoji: '⏰', title: '毎週のルーチン仕事を自動化', desc: '「毎週月曜の朝にこれやって」を仕組みにする', tool: 'code', level: 2,
+      prompt: '毎週月曜の朝に【先週の売上CSVを集計してレポートを作る】作業を、自動で動く仕組みにしたいです。私のパソコンでできる方法を提案して、一緒に作ってください。難しい言葉はかみくだいて説明してください。' }
+  ]
+},
+{
+  id: 'sales', name: '💼 営業', emoji: '💼',
+  catch: '下調べ・リスト整備・提案書・報告書。「売る前後の事務」を全部任せる。',
+  items: [
+    { emoji: '🔍', title: '訪問前の下調べシートづくり', desc: '相手企業を調べて、話のネタまで仕込んだ1枚に', tool: 'both', level: 1,
+      prompt: '明日訪問する【株式会社◯◯】について調べてください。事業内容・規模・最近のニュース・想定される困りごと・こちらから話せそうな提案ネタを、A4一枚の「訪問前シート」にまとめてください。出典リンクも付けてください。' },
+    { emoji: '📇', title: '営業リストの情報を自動で埋める', desc: '会社名だけのリストが、使えるリストに育つ', tool: 'both', level: 1,
+      prompt: 'この【営業リスト.csv】の会社を1社ずつ調べて、ホームページURL・事業内容・従業員規模の目安を埋めてください。10社ごとに途中経過を見せてください。調べても見つからない会社は「不明」のままでOKです。' },
+    { emoji: '📑', title: '提案書のたたき台を作る', desc: '構成から本文まで。あとは数字を入れるだけ', tool: 'both', level: 1,
+      prompt: '【◯◯サービス】を【△△業界のお客様】に提案する資料のたたき台を作ってください。「相手の困りごと → 解決策 → 料金 → 導入の流れ」の順で、1枚のきれいなHTML資料にしてください。' },
+    { emoji: '📝', title: '商談メモを報告書に変換', desc: '走り書きが、上司に出せる報告書になる', tool: 'both', level: 1,
+      prompt: '以下の商談メモを、上司に出す報告書に整えてください。「先方の反応」「課題・懸念」「次のアクション（期日付き）」を必ず入れてください。\n\n商談メモ:【ここに走り書きを貼る】' },
+    { emoji: '📉', title: '受注・失注の傾向分析', desc: '案件リストから「次の一手」が見えてくる', tool: 'both', level: 1,
+      prompt: 'この【案件リスト.xlsx】から、受注と失注の傾向を分析してください。失注理由ごとの件数、金額帯ごとの勝率、時期の傾向を出して、来月からできる「次の一手」を3つ提案してください。' },
+    { emoji: '💰', title: '見積書をさっと作る', desc: '内容を伝えるだけで、整った見積書に', tool: 'both', level: 1,
+      prompt: '次の内容で見積書を作ってください。宛先:【◯◯株式会社 御中】、品目:【△△ 一式 50万円】【保守サポート 月3万円】、有効期限: 発行日から1ヶ月。社名【自社名】入りのきれいなレイアウトで、印刷できるHTMLにしてください。' }
+  ]
+},
+{
+  id: 'backoffice', name: '🧾 経理・総務', emoji: '🧾',
+  catch: 'レシートの山、請求書の束、月次の集計。「紙とExcelの戦い」をClaudeへ。',
+  items: [
+    { emoji: '🧾', title: 'レシートの山を経費一覧に', desc: '写真を撮ってフォルダに入れるだけで表になる', tool: 'both', level: 1,
+      prompt: 'この【レシート】フォルダにある画像を全部読み取って、日付・店名・金額・内容（推定の費目）を表にまとめてください。最後にExcelで保存してください。読み取れなかったものは「要確認」と印を付けて、一覧の最後にまとめてください。' },
+    { emoji: '📥', title: '請求書PDFを支払い台帳に', desc: '支払い漏れがなくなる。期日順に自動で整列', tool: 'both', level: 1,
+      prompt: 'この【請求書】フォルダのPDFを全部読んで、発行元・金額・支払期日の一覧表を作ってください。支払期日が近い順に並べて、今週中に支払うべきものに印を付けてください。Excelで保存してください。' },
+    { emoji: '🏦', title: '銀行明細から仕訳の下準備', desc: '摘要から費目を推測。経理の前さばきが終わる', tool: 'both', level: 1,
+      prompt: 'この銀行明細CSVを読んで、摘要欄から推測して勘定科目を仮で振ってください。自信がないものは「要確認」にして、確認すべきことのリストも作ってください。最終チェックは経理担当（税理士さん）がする前提の下準備です。' },
+    { emoji: '📦', title: '備品・在庫リストの整理', desc: 'バラバラの管理表をひとつにまとめる', tool: 'both', level: 1,
+      prompt: 'この【備品管理】フォルダにある複数のExcelを読んで、ひとつの備品リストに統合してください。重複はまとめて、「品名・数量・置き場所・最終更新日」の形に揃えてください。数が合わない・情報が古そうなものは一覧にして教えてください。' },
+    { emoji: '📘', title: '社内規程をやさしいFAQに', desc: '「有給っていつから?」に即答できる社内FAQ', tool: 'both', level: 1,
+      prompt: 'この【就業規則.pdf】を読んで、社員からよく聞かれそうな質問30個のFAQを作ってください。「有給はいつから取れる?」のような話し言葉の質問に、やさしい言葉で答える形式で。元の規程の何条を見ればいいかも添えてください。' },
+    { emoji: '📈', title: '月次レポートを毎月自動で', desc: '毎月作っているあの資料、もう手で作らない', tool: 'code', level: 2,
+      prompt: '毎月、【売上CSV】と【経費CSV】から月次レポート（前月比・グラフ付き）を作っています。この作業を、ファイルを置いたら一発で資料ができる仕組みにしたいです。作り方を提案して、一緒に作ってください。' }
+  ]
+},
+{
+  id: 'hr', name: '👥 人事・採用', emoji: '👥',
+  catch: '求人・応募書類・面接準備・社内育成。「人にまつわる書類仕事」を軽くする。',
+  items: [
+    { emoji: '📢', title: '求人原稿のたたき台', desc: '仕事の魅力が伝わる原稿を、媒体別に', tool: 'both', level: 1,
+      prompt: '【営業スタッフ】の求人原稿を作ってください。会社:【◯◯株式会社・従業員10名・雰囲気は△△】、条件:【月給25万円〜・週休2日】。仕事のやりがいが伝わる文章で、Indeed用（カジュアル）と自社サイト用（丁寧）の2パターン作ってください。' },
+    { emoji: '📂', title: '応募書類をまとめて一覧表に', desc: '履歴書PDFの束が、見比べられる表になる', tool: 'both', level: 1,
+      prompt: 'この【応募書類】フォルダの履歴書・職務経歴書を読んで、氏名・経験年数・スキル・転職回数・気になる点の一覧表を作ってください。合否の判断はしないでください。代わりに、面接で確認すべき質問を1人2つずつ付けてください。' },
+    { emoji: '❓', title: '面接の質問リストづくり', desc: '聞くべきことを、職種に合わせて準備', tool: 'both', level: 1,
+      prompt: '【事務スタッフ】の中途採用面接の質問リストを作ってください。スキル確認・人柄・うちに合うかの3カテゴリで各5問。「圧迫にならない聞き方」と「答えのどこを見るか」のメモ付きで。' },
+    { emoji: '🎒', title: '新人さんの受け入れ資料', desc: '初日に渡す「これだけ読めば大丈夫」を1冊に', tool: 'both', level: 1,
+      prompt: '新しく入る人向けのオンボーディング資料を作ってください。内容:【出社時間・服装・使うツール・最初の1週間でやること・困ったら誰に聞くか】。読むのが苦にならない、やさしいトーンの1枚HTMLで。' },
+    { emoji: '⏱', title: '勤怠データの集計チェック', desc: '残業の偏り・休みの取れてなさを見える化', tool: 'both', level: 1,
+      prompt: 'この【勤怠.csv】を集計して、人別の残業時間・有給取得状況をまとめてください。残業が特定の人に偏っていないか、休みが取れていない人がいないかをチェックして、気になる点を教えてください。' },
+    { emoji: '🌱', title: '1on1・面談メモのフォロー化', desc: '話しっぱなしにしない。次の打ち手まで整理', tool: 'both', level: 1,
+      prompt: '以下の面談メモを整理してください。「本人の状態」「困っていること」「会社側でできること」「次回までのフォロー（期日付き）」に分けて。本人に見せても嫌な気持ちにならない言葉づかいで。\n\nメモ:【ここに貼る】' }
+  ]
+},
+{
+  id: 'marketing', name: '📣 マーケ・SNS', emoji: '📣',
+  catch: '投稿ネタ・記事・分析・コピー出し。「発信の手が止まる」をなくす。',
+  items: [
+    { emoji: '📅', title: 'SNS投稿を1ヶ月分まとめて企画', desc: 'ネタ切れ知らず。テーマ→本文→タグまで', tool: 'both', level: 1,
+      prompt: '【◯◯（業種・店名）】のInstagram投稿を1ヶ月分（週3回×4週）企画してください。テーマ・本文・ハッシュタグまで全部。お客様の悩みに寄り添うトーンで、宣伝っぽくなりすぎないように。表にまとめてください。投稿は私が手動でやります。' },
+    { emoji: '🕵️', title: '競合の発信を調査してレポート', desc: '同業がどんな発信で伸びてるかを丸裸に', tool: 'both', level: 1,
+      prompt: '【◯◯業界】の同業他社【A社・B社・C社】の発信（ホームページ・ブログ・SNS）を調べて、何を売りにして、どんな発信をしているかをレポートにしてください。うちが真似できそうな点と、うちだけが言える強みの仮説も添えてください。' },
+    { emoji: '✍️', title: 'ブログ記事を構成から執筆まで', desc: '検索される記事を、構成→本文→見直しの順で', tool: 'both', level: 1,
+      prompt: '【◯◯】というテーマでブログ記事を書いてください。読む人:【△△に悩んでいる人】。まず構成案を見せて、私がOKしたら本文（2000字程度）を書いてください。専門用語はかみくだいて、最後に行動を促す一文を入れてください。' },
+    { emoji: '🗣', title: 'アンケート自由回答の声を分類', desc: 'バラバラの声が「5つの本音」に整理される', tool: 'both', level: 1,
+      prompt: 'この【アンケート.csv】の自由回答を全部読んで、よくある声を5グループに分けてください。各グループの代表的な声・件数・改善のヒントをまとめてください。少数でも見逃せない重要な声があれば、別枠で教えてください。' },
+    { emoji: '📰', title: 'プレスリリースのたたき台', desc: '新商品・新店舗の発表文を、型どおりに', tool: 'both', level: 1,
+      prompt: '【新サービス◯◯の開始】のプレスリリースのたたき台を作ってください。会社:【◯◯株式会社】、日付:【△月△日】。タイトル・リード文・本文・会社概要・問い合わせ先の型で。誇張せず、記者が記事にしやすい事実ベースで書いてください。' },
+    { emoji: '💡', title: 'キャッチコピーを30本出す', desc: '1人ブレストの限界を超える物量', tool: 'both', level: 1,
+      prompt: '【◯◯（商品・サービス）】のキャッチコピーを30本出してください。ターゲットは【△△な人】。真面目系10本・親しみ系10本・意外性系10本に分けて。良いと思う3本に◎を付けて、理由も教えてください。' }
+  ]
+},
+{
+  id: 'restaurant', name: '🍽 飲食店', emoji: '🍽',
+  catch: 'POP・原価・シフト・口コミ返信。営業時間外の仕事を圧縮する。',
+  items: [
+    { emoji: '🍽', title: '新メニューのPOPづくり', desc: '印刷してそのまま貼れるPOPが数分で', tool: 'both', level: 1,
+      prompt: '新メニュー【◯◯ 980円】のPOPを作ってください。A4縦で、お店で印刷してそのまま貼れるHTMLで。おいしさが伝わる言葉で、アレルギー表記【小麦・卵】も入れてください。雰囲気は【家族向けの定食屋】に合わせてください。' },
+    { emoji: '🧮', title: 'メニューの原価計算表', desc: 'どのメニューが儲かっているか一目でわかる', tool: 'both', level: 1,
+      prompt: 'メニューごとの原価計算表を作ってください。材料と仕入れ値を伝えるので、1品あたりの原価・原価率・利益を自動計算できるExcelにしてください。原価率が高すぎるメニューに印が付くようにしてください。\n\nメニューと材料:【ここに貼る】' },
+    { emoji: '👥', title: 'シフト表のたたき台', desc: '希望を集めたら、あとは組んでもらう', tool: 'both', level: 1,
+      prompt: '来週のシフト表のたたき台を作ってください。営業時間:【11時〜22時】、必要人数:【ランチ3人・ディナー4人】、スタッフの希望:【ここに貼る】。希望が重なって入れない日はその旨を書いて、公平になるよう調整案も出してください。' },
+    { emoji: '⭐', title: 'Google口コミへの返信文', desc: '良い口コミにも厳しい口コミにも、誠実に', tool: 'both', level: 1,
+      prompt: 'Googleの口コミに返信文を作ってください（投稿はしません。コピーして使います）。お店:【家族経営の定食屋】。言い訳をせず、読んだ人が「行ってみたい」と思える誠実な返事にしてください。\n\n口コミ:【ここに貼る】' },
+    { emoji: '📦', title: '発注リストの自動計算', desc: '在庫と売れ行きから、今日の発注量を出す', tool: 'both', level: 1,
+      prompt: 'この【在庫表.xlsx】と【先週の売上.csv】から、今週の発注リストの案を作ってください。売れ行きに対して在庫が少ないものを優先して、発注量の目安と理由を付けてください。最終判断は私がします。' },
+    { emoji: '📸', title: 'インスタ投稿文とハッシュタグ', desc: '写真を撮ったら、文章はClaudeにお任せ', tool: 'both', level: 1,
+      prompt: 'この料理写真【写真ファイル】を見て、Instagram投稿文を3パターン作ってください。お店:【◯◯（場所・雰囲気）】。シズル感のある短い文＋地域の人に見つけてもらえるハッシュタグ15個も付けてください。投稿は私がやります。' }
+  ]
+},
+{
+  id: 'retail', name: '🛍 小売・EC', emoji: '🛍',
+  catch: '商品説明・在庫・レビュー分析。「商品数ぶんの作業」を一括処理。',
+  items: [
+    { emoji: '🏷', title: '商品説明文を全商品ぶん量産', desc: '1個ずつ書いていた説明文が一括で終わる', tool: 'both', level: 1,
+      prompt: 'この【商品リスト.csv】の商品それぞれに、ネットショップ用の説明文（150字）とキャッチコピーを作ってください。検索されそうな言葉を自然に入れて、CSVに列を足す形で保存してください。まず3商品だけ作って見せてください。' },
+    { emoji: '📦', title: '在庫データから発注候補を出す', desc: '在庫切れ・過剰在庫を先回りで発見', tool: 'both', level: 1,
+      prompt: 'この【在庫.csv】と【販売履歴.csv】を見て、(1)もうすぐ在庫が切れそうな商品、(2)動きが悪く在庫が多すぎる商品をリストアップしてください。発注の優先順位と、過剰在庫の処分アイデアも提案してください。' },
+    { emoji: '⭐', title: 'レビューをまとめて分析', desc: '星の理由がわかれば、次の打ち手が決まる', tool: 'both', level: 1,
+      prompt: 'この【レビュー.csv】を全部読んで、褒められている点と不満点をそれぞれランキングにしてください。不満点については「商品の問題」「説明不足の問題」「配送の問題」に分けて、今すぐできる改善案を3つ提案してください。' },
+    { emoji: '🖼', title: '商品写真の一括加工', desc: 'リネーム・リサイズ・背景チェックを一気に', tool: 'both', level: 1,
+      prompt: 'この【商品写真】フォルダの画像を、ネットショップ用に整えてください。「商品番号_連番.jpg」にリネームして、正方形1000pxにリサイズ。暗すぎる・ぼやけている写真があれば「撮り直し推奨」リストにまとめてください。元データは残してください。' },
+    { emoji: '❓', title: 'よくある質問（Q&A）ページづくり', desc: '問い合わせが減る。お客様も安心する', tool: 'both', level: 1,
+      prompt: 'ネットショップのQ&Aページを作ってください。送料:【◯◯円・△△円以上で無料】、発送:【注文から2営業日】、返品:【未開封7日以内】。この情報をもとに、お客様が不安に思いそうな質問20個と答えを、やさしい言葉で書いてください。' },
+    { emoji: '🛍', title: 'セール告知の3点セット', desc: 'メール・SNS・店頭POPを同時に作る', tool: 'both', level: 1,
+      prompt: '【週末セール・全品20%オフ・◯月◯日〜◯日】の告知を3点セットで作ってください。(1)お客様向けメール、(2)Instagram投稿文、(3)店頭POP（A4・印刷できるHTML）。それぞれの媒体に合う長さとトーンで。送信・投稿は私がやります。' }
+  ]
+},
+{
+  id: 'realestate', name: '🏠 不動産', emoji: '🏠',
+  catch: '物件紹介・周辺調査・写真整理。「物件数ぶんの事務」をスピードアップ。',
+  items: [
+    { emoji: '🏠', title: '物件紹介文をポータル用に量産', desc: '暮らしのイメージが湧く文章を物件ごとに', tool: 'both', level: 1,
+      prompt: 'この物件情報から、ポータルサイト用の紹介文を作ってください。【2LDK・駅徒歩8分・家賃9.5万円・南向き・築12年】。ターゲット:【共働きの夫婦】。暮らしのイメージが湧く文章で、誇大表現や断定（「絶対」「日本一」等）は使わないでください。' },
+    { emoji: '📷', title: '物件写真の整理とリネーム', desc: '撮ってきた写真が物件別・部屋別に片付く', tool: 'both', level: 1,
+      prompt: 'この【物件写真】フォルダの写真を、写っている内容（外観・リビング・キッチン・風呂・トイレ等）で判別して、「物件名_部屋_連番.jpg」にリネームしてください。ブレている・暗い写真は「撮り直し候補」フォルダに分けてください。' },
+    { emoji: '🗺', title: '周辺環境の調査レポート', desc: '内見のお客様に渡せる「街の1枚資料」', tool: 'both', level: 1,
+      prompt: '【◯◯駅】周辺の住環境を調べて1枚のレポートにしてください。スーパー・コンビニ・病院・学校・公園・家賃相場。子育て世帯向けの目線でまとめて、お客様に渡せるきれいなHTMLにしてください。情報の出典も付けてください。' },
+    { emoji: '📋', title: '契約書類の下読みチェック', desc: '読み合わせの前に、注意点を洗い出す', tool: 'both', level: 1,
+      prompt: 'この【契約書.pdf】を読んで、(1)お客様から質問されそうな箇所、(2)特約など見落としやすい箇所、(3)記載ミスの可能性がある箇所を指摘してください。最終確認は宅建士が行う前提の下読みです。' },
+    { emoji: '✉️', title: '内見後のフォローメール', desc: '迷っているお客様への、押しつけない一押し', tool: 'both', level: 1,
+      prompt: '昨日内見されたお客様へのフォローメールを作ってください（送信はしません）。状況:【◯◯物件を内見、日当たりは気に入った様子、家賃で迷い中】。急かさず、迷いに寄り添いながら、決め手になる情報を添える文面で。2パターンお願いします。' },
+    { emoji: '📄', title: '物件の1枚資料（マイソク風）', desc: '間取り・条件・アピールを1枚に集約', tool: 'both', level: 1,
+      prompt: 'この物件情報で、お客様に渡す1枚資料を作ってください。物件情報:【ここに貼る】。間取り図の場所は【間取り図】と枠で示して、条件・設備・アピールポイントを見やすく配置した、印刷できるA4のHTMLにしてください。' }
+  ]
+},
+{
+  id: 'construction', name: '🔨 建設・リフォーム', emoji: '🔨',
+  catch: '見積・現場写真・工程表・報告書。現場から戻った後の事務を半分に。',
+  items: [
+    { emoji: '🧱', title: '見積書の内訳たたき台', desc: '工事内容を伝えると、内訳の形が整う', tool: 'both', level: 1,
+      prompt: '【浴室リフォーム】の見積書のたたき台を作ってください。工事内容:【ユニットバス交換・給排水・電気・撤去処分】。内訳の項目立てと、お客様に分かりやすい説明文を付けてください。金額は私が入れるので【円】と空欄にしてください。' },
+    { emoji: '📷', title: '現場写真を工程別に整理', desc: '報告書に使える形に、撮った日ごと自動分類', tool: 'both', level: 1,
+      prompt: 'この【現場写真】フォルダの写真を、撮影日ごと・写っている工程（着工前・解体・下地・仕上げ・完成）ごとにフォルダ分けして、「日付_工程_連番.jpg」にリネームしてください。元データは残してください。' },
+    { emoji: '📅', title: '工程表づくり', desc: '工事の流れを、お客様にも見せられる表に', tool: 'both', level: 1,
+      prompt: '【キッチン交換工事・工期5日】の工程表を作ってください。日ごとに「やる作業・職人さん・お客様へのお願い（水が使えない等）」を整理して、お客様に渡せる見やすい1枚のHTMLにしてください。' },
+    { emoji: '🏡', title: '施工事例の紹介ページ', desc: 'ビフォーアフターが伝わる事例紹介文', tool: 'both', level: 1,
+      prompt: 'ホームページに載せる施工事例の紹介文を作ってください。工事:【外壁塗装・築20年・予算120万円】、お客様の悩み:【ひび割れと色あせ】。ビフォー→工事中→アフターの流れで、同じ悩みの人が「うちも相談したい」と思える文章にしてください。写真の場所は【写真】で示してください。' },
+    { emoji: '✅', title: '安全書類のチェックリスト化', desc: '提出書類の漏れをゼロにする', tool: 'both', level: 1,
+      prompt: '新しい現場に入るときに必要な安全書類のチェックリストを作ってください。元請けからの指定:【ここに貼る（グリーンファイル等）】。書類名・誰が書くか・提出期限・済チェック欄の表にして、印刷して使えるHTMLにしてください。' },
+    { emoji: '📨', title: 'お客様への進捗報告文', desc: '現場写真を添えて送る報告を、さっと作る', tool: 'both', level: 1,
+      prompt: 'リフォーム中のお客様への進捗報告メッセージを作ってください（送信はしません）。今日の状況:【解体が終わり、配管の移設まで完了。明日から下地】。専門用語をかみくだいて、安心してもらえる丁寧な文面で。添える写真の選び方もアドバイスしてください。' }
+  ]
+},
+{
+  id: 'medical', name: '🏥 医療・クリニック', emoji: '🏥',
+  catch: '患者さん向け資料・集計・お知らせ。※診断・治療の判断には使いません。',
+  items: [
+    { emoji: '📄', title: '患者さん向けのやさしい説明資料', desc: '専門的な内容を、渡せるプリントに翻訳', tool: 'both', level: 1,
+      prompt: '【高血圧の生活指導】について、患者さんに渡せるやさしい説明プリントを作ってください。中学生でも分かる言葉で、A4一枚・印刷できるHTMLで。医学的な内容は院内で医師がチェックする前提の「下書き」です。脅さず、前向きになれるトーンで。' },
+    { emoji: '📊', title: '患者アンケートの集計', desc: '待ち時間・接遇の声を数字と本音に分ける', tool: 'both', level: 1,
+      prompt: 'この【患者アンケート.csv】を集計してください。選択式は割合をグラフに、自由回答は「待ち時間」「スタッフ対応」「設備」「その他」に分類して代表的な声をまとめてください。すぐ改善できそうなことを3つ提案してください。個人が特定できる記述は伏せてください。' },
+    { emoji: '📢', title: 'ホームページのお知らせ文', desc: '休診・予防接種・新しい検査の案内をさっと', tool: 'both', level: 1,
+      prompt: 'クリニックのホームページに載せるお知らせを作ってください。内容:【◯月◯日は学会のため休診。△日から通常どおり】。患者さんが不安にならない、簡潔で丁寧な文面で。電話が混みあわないよう、よくある質問への先回りの一文も入れてください。' },
+    { emoji: '📘', title: '受付・スタッフ対応マニュアル', desc: '新人さんがすぐ動ける手順書を整備', tool: 'both', level: 1,
+      prompt: '受付スタッフの対応マニュアルを作ってください。流れ:【保険証確認 → 問診票 → 会計 → 次回予約】。新人さんがこれだけ読めば動ける粒度で、「よくある困りごと（保険証忘れ・予約なし来院など）の対応」も付けてください。' },
+    { emoji: '📚', title: '文献・ガイドラインの要約', desc: '読む時間がない資料を、先に要点だけ', tool: 'both', level: 1,
+      prompt: 'この【論文・ガイドライン.pdf】を読んで、要点を日本語でまとめてください。「結論」「対象と方法」「日常診療に関係しそうな点」の順で。原文のどこに書いてあるか（ページ）も添えてください。最終的な解釈・診療への適用は医師が判断します。' },
+    { emoji: '📲', title: '予約リマインドの文面づくり', desc: 'すっぽかしを減らす、感じのいい一言', tool: 'both', level: 1,
+      prompt: '予約前日に送るリマインドメッセージの文面を作ってください（送信の仕組みは別途。文面だけ）。「明日◯時にお待ちしています」＋持ち物＋キャンセル連絡のお願いを、短くて感じのいい文章で。SMS用（70字以内）とメール用の2パターン。' }
+  ]
+},
+{
+  id: 'care', name: '🤝 介護・福祉', emoji: '🤝',
+  catch: '記録・お便り・レク企画・研修。「書く仕事」を減らして利用者さんの前へ。',
+  items: [
+    { emoji: '📝', title: '介護記録の文章化を補助', desc: '箇条書きメモが、ちゃんとした記録文になる', tool: 'both', level: 1,
+      prompt: '次の箇条書きメモを、介護記録の文章に整えてください。事実と気づき（解釈）を分けて書いて、専門用語を使いすぎないように。\n\nメモ:【昼食8割 水分OK 歩行ふらつきあり 娘さん面会でうれしそう】\n\n※名前は仮名・イニシャルにしてから貼っています。' },
+    { emoji: '💌', title: 'ご家族向けのお便りづくり', desc: '日々の様子が伝わる、あたたかい便り', tool: 'both', level: 1,
+      prompt: 'ご家族向けの月刊お便りを作ってください。今月の出来事:【お花見レク・避難訓練・新しいスタッフ紹介】。ご家族が読んで安心できるあたたかいトーンで、写真を入れる場所は【写真】と示して、印刷できるA4のHTMLにしてください。' },
+    { emoji: '🎨', title: 'レクリエーション企画を10本', desc: '準備が軽くて盛り上がるネタが尽きない', tool: 'both', level: 1,
+      prompt: '高齢者向けのレクリエーション企画を10個出してください。条件: 座ったままできる・準備物が少ない・盛り上がる。それぞれ「準備物・手順・声かけのコツ・車いすの方への配慮」付きで。季節は【◯月】です。' },
+    { emoji: '👥', title: 'シフトの下案づくり', desc: '夜勤・早番の制約を整理した目安表', tool: 'both', level: 1,
+      prompt: '来月のシフトの下案を作ってください。条件:【日勤◯人・夜勤◯人必要、夜勤明けは必ず休み、希望休:ここに貼る】。条件を満たす案を作って、どうしても埋まらない日は赤字で教えてください。最終調整は私がします。' },
+    { emoji: '📖', title: '研修資料づくり', desc: '伝えたいことを、現場が読める形に', tool: 'both', level: 1,
+      prompt: '【感染対策の基本】の社内研修資料を作ってください。対象: 新人〜2年目スタッフ。15分で説明できる量で、現場の「あるある場面」を例にしたクイズを3問入れてください。印刷できるHTMLで。内容は管理者がチェックする前提の下書きです。' },
+    { emoji: '⚠️', title: 'ヒヤリハットの集計と傾向分析', desc: '報告を集めるだけでなく、傾向から対策へ', tool: 'both', level: 1,
+      prompt: 'この【ヒヤリハット報告.xlsx】を集計して、時間帯別・場所別・種類別の傾向を出してください。特に多いパターンの上位3つについて、現場で明日からできる対策案を提案してください。個人を責める表現は使わないでください。' }
+  ]
+},
+{
+  id: 'beauty', name: '💇 美容室・サロン', emoji: '💇',
+  catch: '投稿・口コミ返信・再来店メッセージ。施術の合間の「指が止まる仕事」を代行。',
+  items: [
+    { emoji: '📸', title: 'スタイル紹介のインスタ投稿', desc: '写真の魅力を言葉にしてくれる', tool: 'both', level: 1,
+      prompt: 'このスタイル写真【写真ファイル】を見て、Instagram投稿文を3パターン作ってください。お客様の層:【30代・オフィス勤め】。「自分もこうなれるかも」と思える言葉で、地域＋悩み系のハッシュタグ15個も。投稿は私がやります。' },
+    { emoji: '⭐', title: '口コミへの返信文', desc: '指名につながる、心のこもった返事', tool: 'both', level: 1,
+      prompt: 'ホットペッパーの口コミに返信を作ってください（投稿はしません）。担当:【スタイリスト◯◯】。お客様の言葉を拾って、テンプレ感のない返事にしてください。次回来店の一言も自然に添えて。\n\n口コミ:【ここに貼る】' },
+    { emoji: '💌', title: '再来店を誘うメッセージ', desc: '「そろそろかな」を、押しつけずに届ける', tool: 'both', level: 1,
+      prompt: '前回来店から2ヶ月たったお客様への再来店メッセージを作ってください（送信はしません）。前回:【カット＋カラー】。押しつけがましくなく「そろそろ根元が気になる頃ですよね」と寄り添う文面で、3パターンお願いします。' },
+    { emoji: '💴', title: 'メニュー表のリニューアル', desc: '選びやすい・頼みたくなるメニュー表に', tool: 'both', level: 1,
+      prompt: 'サロンのメニュー表を作り直してください。現在のメニュー:【ここに貼る】。お客様が選びやすいよう「お悩み別のおすすめセット」も提案して、店内に置けるきれいなA4のHTMLにしてください。' },
+    { emoji: '📋', title: '顧客カルテの整理と分析', desc: '常連さんの傾向・離れたお客様が見える', tool: 'both', level: 1,
+      prompt: 'この【顧客リスト.csv】を分析してください。(1)来店周期が空いてきているお客様、(2)よく出るメニューの組み合わせ、(3)新規のリピート率をまとめてください。お客様の名前はイニシャル化したデータを渡しています。' },
+    { emoji: '🎁', title: '季節キャンペーンの企画', desc: 'ネタ・特典・告知文をセットで考える', tool: 'both', level: 1,
+      prompt: '【梅雨の時期】のサロンキャンペーンを3案企画してください。それぞれ「ターゲット・内容・特典・想定単価・告知文（インスタ用）」のセットで。値引きに頼りすぎない、価値が伝わる企画にしてください。' }
+  ]
+},
+{
+  id: 'therapy', name: '🧘 整体・治療院', emoji: '🧘',
+  catch: 'ブログ・セルフケア資料・口コミ返信。「施術以外ぜんぶ」を軽くする。',
+  items: [
+    { emoji: '✍️', title: '症状別のブログ記事', desc: '検索から来院につながる記事を量産', tool: 'both', level: 1,
+      prompt: '【デスクワークの肩こり】について、来院につながるブログ記事を書いてください。流れ: 悩みへの共感 → 原因をやさしく解説 → 自分でできるケア2つ → それでも辛いなら専門家へ。1500字程度。医学的に断定しすぎない表現で、効果を保証する言い方は避けてください。' },
+    { emoji: '🏠', title: 'お土産用セルフケア資料', desc: '帰り際に渡す紙が、次回来院につながる', tool: 'both', level: 1,
+      prompt: '患者さんに渡す【腰痛向けセルフケア】のプリントを作ってください。自宅でできるストレッチ3つを、絵文字や図解の代わりになる説明で、A4一枚・印刷できるHTMLに。「痛みが強いときはやらない」などの注意書きも必ず入れてください。' },
+    { emoji: '⭐', title: '口コミへの返信文', desc: '症状改善の喜びに、きちんと応える', tool: 'both', level: 1,
+      prompt: 'Google口コミへの返信を作ってください（投稿はしません）。院の方針:【根本改善・通いやすさが売り】。お客様の症状の言葉を拾いつつ、医療的な効果の断定はせず、誠実な返事にしてください。\n\n口コミ:【ここに貼る】' },
+    { emoji: '💴', title: 'メニュー・回数券の説明文', desc: '「なぜ通うと良いか」が伝わる言葉に', tool: 'both', level: 1,
+      prompt: '回数券の案内文を作り直してください。現状:【6回券◯円・10回券◯円】。「お得だから」ではなく「なぜ続けて通うと体が変わるのか」が伝わる説明にしてください。押し売り感のない、納得して選んでもらえるトーンで。' },
+    { emoji: '📅', title: '予約と売上の管理表', desc: '紙の予約ノートを、集計できる表に', tool: 'both', level: 1,
+      prompt: '予約と売上を管理するExcel表を作ってください。記録したいこと:【日付・時間・お客様（イニシャル）・メニュー・金額・新規/再診】。月ごとの売上・新規数・リピート率が自動で集計されるシートも付けてください。' },
+    { emoji: '📰', title: '患者さん向けニュースレター', desc: '月1の便りで「思い出してもらう」関係づくり', tool: 'both', level: 1,
+      prompt: '患者さん向けの月刊ニュースレターを作ってください。今月のテーマ:【季節の変わり目の不調】。健康ミニ知識＋院からのお知らせ＋セルフケア1つの構成で、読みやすいA4一枚のHTMLに。専門用語はかみくだいてください。' }
+  ]
+},
+{
+  id: 'professional', name: '⚖️ 士業', emoji: '⚖️',
+  catch: '税理士・行政書士・社労士など。読み込み・要約・お客様向け翻訳が得意分野。',
+  items: [
+    { emoji: '📰', title: '顧問先向けニュースレター', desc: '法改正を「社長の言葉」に翻訳して届ける', tool: 'both', level: 1,
+      prompt: '【今年の◯◯法改正】について、顧問先の社長向けにやさしく解説するニュースレターを作ってください。「何が変わる」「いつから」「御社がやるべきこと」の3点で、A4一枚。専門用語には一言説明を添えてください。発行前に私が内容を確認します。' },
+    { emoji: '📑', title: '契約書・規程の比較読み', desc: '新旧2つの文書の違いを一覧で洗い出す', tool: 'both', level: 1,
+      prompt: 'この2つのファイル【旧版.pdf】【新版.pdf】を比較して、変わった箇所を一覧にしてください。「条項・変更前・変更後・影響がありそうな点」の表で。見落としやすい細かい変更も拾ってください。最終確認は私が行います。' },
+    { emoji: '❓', title: 'よくある相談のFAQ集', desc: '同じ質問への回答を、資産として貯める', tool: 'both', level: 1,
+      prompt: '顧問先からよくある質問のFAQ集を作ってください。分野:【労務（社労士）】。「パートさんにも有給は必要?」のような話し言葉の質問20個に、(1)結論、(2)理由、(3)注意点の形で答えてください。根拠の法令名も添えて。内容は私がチェックします。' },
+    { emoji: '🗣', title: '面談メモを相談記録に', desc: '相談内容・論点・宿題をきれいに残す', tool: 'both', level: 1,
+      prompt: '以下の面談メモを、相談記録に整えてください。「相談内容」「論点と検討事項」「私からの回答骨子」「お客様の宿題」「こちらの宿題（期日）」に整理して。\n\nメモ:【ここに貼る】※お客様名は仮名にしています。' },
+    { emoji: '📘', title: '定型業務のマニュアル化', desc: '自分の頭の中の手順を、事務所の資産に', tool: 'both', level: 1,
+      prompt: '【設立登記の必要書類準備】の業務マニュアルを作ってください。私が手順を口頭で説明するので、聞き返しながら整理してください。新人スタッフがこれを見れば一人で進められて、「つまずきやすい点」も載っている形がゴールです。では始めます:【ここに手順を雑に書く】' },
+    { emoji: '🎤', title: 'セミナー資料づくり', desc: '構成からスライドまで、話すだけの状態に', tool: 'both', level: 1,
+      prompt: '【インボイス対応】をテーマに、中小企業の社長向けセミナー資料（30分）を作ってください。むずかしい話を聞きに来る人はいないので、「結局うちは何をすればいい?」に答える構成で。スライド形式のHTMLで、話す台本メモも付けてください。' }
+  ]
+},
+{
+  id: 'education', name: '🎓 教育・スクール', emoji: '🎓',
+  catch: '教材・問題・お知らせ・成績分析。授業以外の時間をつくる。',
+  items: [
+    { emoji: '📝', title: '教材・ワークシートづくり', desc: '単元と学年を言えば、印刷できる形まで', tool: 'both', level: 1,
+      prompt: '【小学5年生・割合】のワークシートを作ってください。例題1問（解き方の説明付き）→ 練習5問 → ちょっと難しいチャレンジ1問の構成で。答えと解説は別ページに。印刷できるHTMLでお願いします。' },
+    { emoji: '🧮', title: '練習問題をレベル別に量産', desc: '同じ単元の類題を、難易度を変えて何問でも', tool: 'both', level: 1,
+      prompt: '【中2英語・不定詞】の練習問題を、基礎10問・標準10問・応用5問作ってください。生徒がつまずきやすいひっかけポイントを混ぜて、解説には「なぜ間違えやすいか」も書いてください。' },
+    { emoji: '💌', title: '保護者向けのお知らせ文', desc: '伝わる・角が立たない・短い、を全部満たす', tool: 'both', level: 1,
+      prompt: '保護者向けのお知らせを作ってください。内容:【◯月の月謝改定のお願い（◯円→◯円）。理由は教材費の高騰】。ご理解いただける丁寧な説明で、かつ長くなりすぎないように。質問が来そうな点への先回りの一文も入れてください。' },
+    { emoji: '📊', title: '成績データから個別の伸びしろ分析', desc: '点数の推移から「次に何をやるべきか」へ', tool: 'both', level: 1,
+      prompt: 'この【成績データ.xlsx】を分析して、生徒ごとに「伸びている単元・停滞している単元・次にやるべきこと」をまとめてください。保護者面談でそのまま見せられる、前向きな言葉づかいの個票（1人1枚のHTML）にしてください。' },
+    { emoji: '📅', title: '授業計画・カリキュラム案', desc: '期末から逆算した進度表を一気に', tool: 'both', level: 1,
+      prompt: '【中3数学・2学期】の授業計画を作ってください。週2コマ×15週、期末試験は【◯月◯週】。単元:【ここに貼る】。試験から逆算して、復習週・予備週も入れた進度表にしてください。遅れたときのリカバリー案も添えて。' },
+    { emoji: '🎪', title: '体験会・説明会の告知一式', desc: 'チラシ・SNS・申込み案内をまとめて準備', tool: 'both', level: 1,
+      prompt: '【夏期講習の体験会（◯月◯日・無料）】の告知を3点セットで作ってください。(1)A4チラシ（印刷できるHTML）、(2)Instagram投稿文、(3)LINEで送る案内文。保護者に響く「通わせる理由」を軸に。配布・投稿は私がやります。' }
+  ]
+},
+{
+  id: 'manufacturing', name: '🏭 製造業', emoji: '🏭',
+  catch: '手順書・品質データ・点検記録。現場のノウハウを「形」に残す。',
+  items: [
+    { emoji: '📘', title: '作業手順書の整備', desc: 'ベテランの頭の中を、新人が読める手順書に', tool: 'both', level: 1,
+      prompt: '次の作業を、新人でも分かる手順書にしてください。写真を入れる場所は【写真】と示して、安全上の注意は目立つ枠で。「やってしまいがちなミス」の欄も付けてください。印刷できるHTMLで。\n\n作業内容:【ここに箇条書きで貼る】' },
+    { emoji: '📉', title: '不良品データの傾向分析', desc: '「なんとなく多い」を数字と対策に変える', tool: 'both', level: 1,
+      prompt: 'この【不良記録.xlsx】を分析して、不良の種類別・ライン別・時間帯別の傾向を出してください。特に多いパターン上位3つについて、考えられる原因の仮説と、現場で確認すべきポイントを提案してください。グラフ付きで。' },
+    { emoji: '⚠️', title: '安全教育の資料づくり', desc: '月例の安全会議のネタと資料を毎月供給', tool: 'both', level: 1,
+      prompt: '月例安全会議の資料を作ってください。今月のテーマ:【挟まれ・巻き込まれ事故の防止】。現場のあるある場面を例にした「危険予知クイズ」3問と、今日からできる対策をまとめて、15分で話せる量のHTMLにしてください。' },
+    { emoji: '✅', title: '設備点検チェックリスト', desc: '点検漏れを防ぐ、現場で使える紙を作る', tool: 'both', level: 1,
+      prompt: '【コンプレッサー・プレス機・フォークリフト】の日常点検チェックリストを作ってください。設備ごとに「点検項目・判断基準（OK/NGの目安）・頻度」を整理して、現場で印刷してバインダーに挟める形のHTMLにしてください。' },
+    { emoji: '🗂', title: '図面・仕様書ファイルの整理', desc: '「あの図面どこ?」をなくすフォルダ術', tool: 'both', level: 1,
+      prompt: 'この【図面】フォルダの中のファイルを整理してください。ファイル名から製品・版数を読み取って「製品別 → 最新版と旧版」に分けて、最新版がひと目で分かる一覧表も作ってください。削除はせず、移動のみ。実行前に計画を見せてください。' },
+    { emoji: '💡', title: '改善提案書のたたき台', desc: '現場のアイデアを、上に通る提案書へ', tool: 'both', level: 1,
+      prompt: '現場の改善アイデアを提案書にしてください。アイデア:【ここに雑に書く（例: 工具の置き場を作業台の近くに移す）】。「現状の問題 → 改善案 → 期待効果（時間・コストの概算）→ 必要なもの」の型で、A4一枚にまとめてください。' }
+  ]
+},
+{
+  id: 'logistics', name: '🚚 物流・運送', emoji: '🚚',
+  catch: '日報・点検記録・荷主への報告。運んだ後の「書く仕事」を圧縮。',
+  items: [
+    { emoji: '🚚', title: '配送データの見える化', desc: 'ルート・件数・時間のムダが見えてくる', tool: 'both', level: 1,
+      prompt: 'この【配送記録.csv】を分析して、ドライバー別・コース別の配送件数・走行距離・所要時間をまとめてください。時間がかかりすぎているコースや、件数の偏りがあれば指摘して、改善のヒントを提案してください。グラフ付きで。' },
+    { emoji: '📊', title: '日報をまとめて週報・月報に', desc: '毎日の日報が、自動で報告書に育つ', tool: 'both', level: 1,
+      prompt: 'この【日報】フォルダのファイルを全部読んで、週報にまとめてください。「配送実績の合計・特記事項（事故・クレーム・遅延）・来週への申し送り」の形で。数字は表に、出来事は時系列で整理してください。' },
+    { emoji: '🔧', title: '車両点検・整備記録の管理表', desc: '車検・オイル交換のタイミングを逃さない', tool: 'both', level: 1,
+      prompt: '車両の点検・整備を管理するExcel表を作ってください。車両ごとに【車検期限・オイル交換（前回距離）・タイヤ交換・保険更新】を記録して、期限が近づくと色が変わる仕組みにしてください。今の車両リスト:【ここに貼る】' },
+    { emoji: '📨', title: '荷主への月次報告書', desc: '実績＋品質を、信頼につながる報告に', tool: 'both', level: 1,
+      prompt: '荷主さんへの月次報告書を作ってください。データ:【配送実績.csv】。配送件数・遅延件数・事故ゼロ継続日数をまとめて、品質への取り組みも一言添えた、信頼感のあるA4一枚のHTMLにしてください。' },
+    { emoji: '📢', title: 'ドライバー採用の求人文', desc: '「うちで働く理由」が伝わる求人原稿', tool: 'both', level: 1,
+      prompt: '【2tドライバー】の求人原稿を作ってください。条件:【月給◯円・地場配送のみ・日曜休み】。「家に帰れる」「重い荷物なし」など、ドライバーが本当に気にするポイントを押さえた、正直で具体的な原稿にしてください。' },
+    { emoji: '📘', title: '安全運行マニュアル', desc: '点呼・運行ルールを新人に伝わる形に', tool: 'both', level: 1,
+      prompt: '新人ドライバー向けの安全運行マニュアルを作ってください。内容:【点呼の流れ・運転中のルール・事故時の対応・荷扱いの注意】。読まれないマニュアルにならないよう、1項目を短く、「なぜそうするか」も一言ずつ添えてください。' }
+  ]
+},
+{
+  id: 'hotel', name: '🏨 宿泊・観光', emoji: '🏨',
+  catch: '口コミ・案内・多言語対応。おもてなしの裏側の仕事を軽くする。',
+  items: [
+    { emoji: '🌏', title: '口コミ返信（日本語＋英語）', desc: '海外ゲストへの返事も、もう怖くない', tool: 'both', level: 1,
+      prompt: 'この口コミに返信を作ってください（投稿はしません）。日本語と英語の両方で。宿:【家族経営の温泉旅館】。定型文っぽくならず、ゲストの体験の言葉を拾った返事にしてください。\n\n口コミ:【ここに貼る】' },
+    { emoji: '🗺', title: '周辺観光のモデルコースづくり', desc: 'お客様に渡せる「歩き方マップ」を自作', tool: 'both', level: 1,
+      prompt: '当館周辺の観光モデルコースを3つ作ってください（半日・1日・雨の日）。場所:【◯◯温泉】。移動時間・営業時間も調べて入れて、お客様に渡せる1枚のHTMLにしてください。情報の出典も付けてください。' },
+    { emoji: '✉️', title: '予約・問い合わせメールの下書き', desc: 'よくある問い合わせへの返信を時短', tool: 'both', level: 1,
+      prompt: '次の問い合わせへの返信を作ってください（送信はしません）。問い合わせ:【子供連れでも大丈夫か、アレルギー対応は可能か】。当館の情報:【ここに貼る】。歓迎の気持ちが伝わる、丁寧であたたかい文面で。' },
+    { emoji: '🌐', title: '館内案内の多言語化', desc: '英語・中国語・韓国語の案内を一度に', tool: 'both', level: 1,
+      prompt: 'この館内案内を、英語・中国語（簡体字）・韓国語に翻訳してください。\n\n原文:【大浴場は15時〜24時。タオルは客室から。刺青のある方は貸切風呂へ】\n\n機械翻訳っぽくない自然な表現で、文化的に失礼にならない言い方を選んでください。印刷して貼れるHTMLで。' },
+    { emoji: '🎁', title: '宿泊プランの企画', desc: '閑散期を埋めるプランをアイデアから', tool: 'both', level: 1,
+      prompt: '【平日・閑散期（◯月）】を埋める宿泊プランを3案企画してください。当館の特徴:【ここに貼る】。それぞれ「ターゲット・プラン内容・価格帯・予約サイトに載せる紹介文」のセットで。安売りではなく価値で選ばれる方向で。' },
+    { emoji: '📸', title: 'インバウンド向けSNS発信', desc: '海外の旅行者に「見つけてもらう」投稿', tool: 'both', level: 1,
+      prompt: '海外の旅行者向けに、当館・当地域のInstagram投稿を英語で5本作ってください。題材:【温泉・郷土料理・里山の風景】。日本好きの外国人がワクワクする表現＋英語ハッシュタグで。日本語訳も添えてください。投稿は私がやります。' }
+  ]
+},
+{
+  id: 'creator', name: '🎨 クリエイター・制作', emoji: '🎨',
+  catch: 'デザイン・動画・ライティング。「作る」以外の全部をClaudeへ。',
+  items: [
+    { emoji: '🎬', title: '企画書・構成案のたたき台', desc: 'クライアントに出す企画の骨子を高速で', tool: 'both', level: 1,
+      prompt: '【企業のブランディング動画（2分）】の企画書たたき台を作ってください。クライアント:【◯◯業の会社・ターゲットは△△】。「目的 → コンセプト3案 → 構成（絵コンテの文字版）→ スケジュール → 概算の考え方」の型で。' },
+    { emoji: '🗂', title: '納品データの整理とリネーム', desc: '案件フォルダの「最終_最終(2)」を撲滅', tool: 'both', level: 1,
+      prompt: 'この【案件】フォルダを整理してください。「01_素材」「02_作業」「03_納品」のルールでフォルダ分けして、納品ファイルは「案件名_内容_v番号」にリネーム。どれが最新版か分からないファイルは一覧にして私に確認してください。削除はしないでください。' },
+    { emoji: '💴', title: '見積書・請求書づくり', desc: '制作費の見積もりを、説明付きのきれいな形に', tool: 'both', level: 1,
+      prompt: '制作の見積書を作ってください。内容:【ロゴデザイン一式 ◯円（提案3案・修正2回込み）】。「何にいくらかかるのか」がクライアントに伝わる内訳と注意書き（修正回数超過・著作権の扱い）付きで、きれいなHTMLにしてください。' },
+    { emoji: '🌐', title: 'ポートフォリオサイトを作る', desc: '自分の作品サイトを、その場で形にする', tool: 'code', level: 2,
+      prompt: '私のポートフォリオサイトを作ってください。「作品」フォルダの画像を使って、シンプルで作品が引き立つ1ページのサイトに。プロフィール・実績・連絡先も入れて。まず最初の形を見せてもらって、そこから一緒に直していきたいです。' },
+    { emoji: '📨', title: 'クライアントへの提案・交渉文', desc: '値上げ・納期調整・追加費用の言いにくい話', tool: 'both', level: 1,
+      prompt: 'クライアントへの連絡文を作ってください（送信はしません）。内容:【修正が当初の約束の回数を超えたので、追加費用◯円をお願いしたい】。関係を壊さず、でもきちんと主張する文面で。先方が気持ちよくOKできる言い方を3パターン。' },
+    { emoji: '📣', title: '自分の発信の仕組み化', desc: '制作実績を、営業につながる発信に変える', tool: 'both', level: 1,
+      prompt: '制作実績をSNSで発信する「型」を作ってください。1案件につき (1)制作意図 (2)こだわり (3)ビフォーアフター の3投稿に展開するテンプレートと、直近の実績【ここに貼る】での実例を3セット作ってください。投稿は私がやります。' }
+  ]
+},
+{
+  id: 'it', name: '💻 IT・Web', emoji: '💻',
+  catch: 'ここはClaudeの本職。作る・直す・自動化する、ぜんぶ任せられる。',
+  items: [
+    { emoji: '💻', title: 'ツール・Webアプリをまるごと作る', desc: '「あったらいいな」を話すだけで動く形に', tool: 'code', level: 1,
+      prompt: '【お店の予約状況をスタッフみんなで見られる】Webアプリを作ってください。まずは最小限の機能（予約の追加・一覧・削除）で動くものを作って見せてください。デザインはシンプルで。そこから会話しながら一緒に育てていきたいです。' },
+    { emoji: '🐛', title: 'エラー・バグの原因調査', desc: 'エラー文を貼るだけで、原因と直し方が返る', tool: 'code', level: 1,
+      prompt: 'このエラーの原因を調べて直してください。何が起きていたのか、なぜ直るのかを、初心者にも分かる言葉で説明してください。再発を防ぐ方法もあれば教えてください。\n\nエラー:【ここに貼る】' },
+    { emoji: '🧪', title: 'テストを自動で書いてもらう', desc: '手動確認していた動作チェックを自動化', tool: 'code', level: 1,
+      prompt: 'このプロジェクトの【◯◯機能】にテストを書いてください。まず「何をテストすべきか」のリストを見せて、私がOKしたら実装してください。テストの実行方法も教えてください。' },
+    { emoji: '📚', title: 'コードの説明書・引き継ぎ資料', desc: '属人化したシステムの中身を文書化', tool: 'code', level: 1,
+      prompt: 'このプロジェクトのコードを読んで、引き継ぎ資料を作ってください。「全体の仕組み・主要なファイルの役割・よく触る場所・触ると危ない場所・環境の立ち上げ方」を、次の担当者が読んで分かるレベルで。' },
+    { emoji: '🔁', title: '定期処理・バッチの自動化', desc: 'バックアップ・集計・通知を仕組みにする', tool: 'code', level: 1,
+      prompt: '【毎日深夜に◯◯フォルダをバックアップして、古いものは30日で消す】仕組みを作ってください。私の環境（OS）を確認してから、確実に動く方法で。動いているかを後から確認する方法もセットで教えてください。' },
+    { emoji: '👀', title: 'コードレビューを頼む', desc: '出す前の第三者チェックで品質を上げる', tool: 'code', level: 1,
+      prompt: '直近の変更（git diff）をレビューしてください。バグの可能性・セキュリティの穴・読みにくい箇所を、重要度順に指摘してください。指摘ごとに「なぜ問題か」と修正案をセットで。問題なければ問題ないと言ってください。' }
+  ]
+},
+{
+  id: 'freelance', name: '🧑‍💼 フリーランス・ひとり社長', emoji: '🧑‍💼',
+  catch: '営業も経理も発信も全部ひとり。だからこそClaudeが「2人目」になる。',
+  items: [
+    { emoji: '💴', title: '請求書・見積書をさっと作る', desc: '月末の請求書づくりが5分で終わる', tool: 'both', level: 1,
+      prompt: '今月の請求書を作ってください。宛先:【◯◯株式会社】、内容:【△△業務 ◯円】、振込先:【ここに貼る】、支払期限: 翌月末。インボイス番号【T番号】入りで、きれいなレイアウトの印刷できるHTMLにしてください。' },
+    { emoji: '🧾', title: '確定申告の下準備', desc: '領収書の山と通帳CSVを、申告できる形に', tool: 'both', level: 1,
+      prompt: '確定申告の準備を手伝ってください。この【領収書】フォルダの画像と【銀行明細.csv】を読んで、日付・金額・推定の経費科目で一覧にしてください。事業と私用が混ざっていそうなものは「要確認」に分けてください。最終判断は私（と税理士さん）がします。' },
+    { emoji: '✉️', title: '営業・提案メールの下書き', desc: '新規開拓の一通目から、返事の返し方まで', tool: 'both', level: 1,
+      prompt: '新規のお客様候補への営業メールを作ってください（送信はしません）。私の仕事:【◯◯】、相手:【△△業の会社】、きっかけ:【ここに貼る】。売り込み臭を抑えて、相手のメリットから入る文面で。件名も3案ください。' },
+    { emoji: '🌐', title: '自分のHP・LPを作る', desc: '外注せずに、自分のサイトを持つ', tool: 'code', level: 2,
+      prompt: '私の仕事のランディングページを作ってください。仕事:【◯◯】、強み:【△△】、実績:【ここに貼る】、ゴール: 問い合わせをもらう。スマホでもきれいな1ページのサイトで。まず作って見せてもらって、文章や色は会話で直していきたいです。' },
+    { emoji: '🗓', title: '仕事の優先順位と週間計画', desc: '「全部自分」の混乱を、今週の計画に変換', tool: 'both', level: 1,
+      prompt: '今抱えている仕事を全部書き出すので、優先順位を付けて今週の計画にしてください。締切が近いもの・お金になるもの・放置すると信用を失うものを重み付けして。毎朝選ぶ「今日の3つ」の選び方も教えてください。\n\n仕事リスト:【ここに貼る】' },
+    { emoji: '📋', title: '契約書の下読みチェック', desc: '署名する前に、不利な条件を洗い出す', tool: 'both', level: 1,
+      prompt: 'この【契約書.pdf】を読んで、私（受注側）にとって不利な点・あいまいな点・確認すべき点を重要度順に指摘してください。「この条文は、つまりこういう意味」とやさしく解説も付けてください。最終判断は専門家に相談します。' }
+  ]
+}
+];
+
+/* ===== 状態 ===== */
+const state = { industry: 'common', q: '' };
+
+/* ===== ヒーロー統計 ===== */
+const totalItems = DATA.reduce((n, g) => n + g.items.length, 0);
+document.getElementById('stat-ind').textContent = DATA.length - 1;
+document.getElementById('stat-items').textContent = totalItems;
+document.getElementById('stat-prompts').textContent = totalItems;
+
+/* ===== チップ描画 ===== */
+const chipsEl = document.getElementById('chips');
+const ALL = [{ id: 'all', name: '🗂 すべて' }].concat(DATA.map(g => ({ id: g.id, name: g.name })));
+ALL.forEach(g => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (g.id === state.industry ? ' on' : '');
+  b.textContent = g.name;
+  b.dataset.id = g.id;
+  b.setAttribute('role', 'tab');
+  b.addEventListener('click', () => {
+    state.industry = g.id;
+    state.q = '';
+    document.getElementById('q').value = '';
+    render();
+    document.getElementById('list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  chipsEl.appendChild(b);
+});
+
+/* ===== カード描画 ===== */
+const listEl = document.getElementById('list');
+const countEl = document.getElementById('count');
+
+function esc(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function badges(item) {
+  const lv = item.level === 1
+    ? '<span class="badge b-easy">🟢 そのまま貼ればOK</span>'
+    : '<span class="badge b-prep">🟡 少し準備がいる</span>';
+  const tl = item.tool === 'code'
+    ? '<span class="badge b-tool">⌨️ Claude Code がおすすめ</span>'
+    : '<span class="badge b-tool">🤝 Code / Cowork どちらでも</span>';
+  return lv + tl;
+}
+
+function cardHTML(item) {
+  return '<article class="item">'
+    + '<div class="item-head"><span class="item-emoji">' + item.emoji + '</span><h3>' + esc(item.title) + '</h3></div>'
+    + '<p class="item-desc">' + esc(item.desc) + '</p>'
+    + '<div class="badges">' + badges(item) + '</div>'
+    + '<div class="prompt">'
+    +   '<div class="prompt-top"><span>PROMPT — コピーして貼るだけ</span><button class="copy-btn" type="button">📋 コピー</button></div>'
+    +   '<pre>' + esc(item.prompt) + '</pre>'
+    + '</div>'
+    + '</article>';
+}
+
+function groupHTML(group, items) {
+  return '<div class="ind-head"><h2><span class="ind-emoji">' + group.emoji + '</span>' + esc(group.name.replace(/^\S+\s/, '')) + '</h2><p>' + esc(group.catch) + '</p></div>'
+    + '<div class="grid">' + items.map(cardHTML).join('') + '</div>';
+}
+
+function render() {
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.id === state.industry && !state.q));
+
+  let html = '';
+  let shown = 0;
+
+  if (state.q) {
+    const q = state.q.toLowerCase();
+    DATA.forEach(g => {
+      const hit = g.items.filter(it =>
+        (it.title + it.desc + it.prompt + g.name).toLowerCase().includes(q));
+      if (hit.length) { html += groupHTML(g, hit); shown += hit.length; }
+    });
+    if (!shown) html = '<div class="empty">「' + esc(state.q) + '」に当てはまるものが見つかりませんでした。<br>別の言葉（例: 請求書 / 口コミ / シフト / 整理）で試してみてください。</div>';
+    countEl.textContent = shown + '件ヒット';
+  } else if (state.industry === 'all') {
+    DATA.forEach(g => { html += groupHTML(g, g.items); shown += g.items.length; });
+    countEl.textContent = '全' + shown + '件を表示中';
+  } else {
+    const g = DATA.find(x => x.id === state.industry) || DATA[0];
+    html = groupHTML(g, g.items);
+    shown = g.items.length;
+    countEl.textContent = g.items.length + '件を表示中';
+  }
+
+  listEl.innerHTML = html;
+
+  /* コピーするテキストはDOMのpreから取得（データとの突き合わせ不要） */
+  listEl.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = btn.closest('.prompt').querySelector('pre').textContent;
+      copyText(text, btn);
+    });
+  });
+}
+
+function copyText(text, btn) {
+  const done = () => {
+    btn.textContent = '✅ コピーしました';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = '📋 コピー'; btn.classList.remove('done'); }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { alert('コピーできませんでした。プロンプトを選択して手動でコピーしてください。'); }
+  document.body.removeChild(ta);
+}
+
+/* ===== 検索 ===== */
+document.getElementById('q').addEventListener('input', e => {
+  state.q = e.target.value.trim();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
